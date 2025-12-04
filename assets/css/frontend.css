@@ -1,0 +1,1422 @@
+/**
+ * Cookie Manager - Frontend Styles
+ * File: assets/css/frontend.css
+ */
+
+/* =============================================================================
+   Cookie Banner Styles
+   ============================================================================= */
+.cm-banner {
+    position: fixed;
+    z-index: 999999;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.3s ease-in-out;
+}
+
+.cm-banner.cm-banner-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Banner Positions */
+.cm-banner-bottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.cm-banner-top {
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: translateY(-100%);
+    border-bottom: 1px solid #ddd;
+    border-top: none;
+}
+
+.cm-banner-top.cm-banner-show {
+    transform: translateY(0);
+}
+
+.cm-banner-center {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: 90%;
+    max-width: 600px;
+    transform: translate(-50%, -50%) scale(0.8);
+    border-radius: 8px;
+}
+
+.cm-banner-center.cm-banner-show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Banner Styles */
+.cm-banner-bar {
+    border-radius: 0;
+}
+
+.cm-banner-box {
+    max-width: 400px;
+    margin: 20px;
+    border-radius: 8px;
+    width: auto;
+}
+
+.cm-banner-box.cm-banner-bottom {
+    bottom: 20px;
+    right: 20px;
+    left: auto;
+}
+
+.cm-banner-box.cm-banner-top {
+    top: 20px;
+    right: 20px;
+    left: auto;
+}
+
+.cm-banner-modal {
+    border-radius: 8px;
+    backdrop-filter: blur(3px);
+}
+
+/* .cm-banner-overlay {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9;
+    width: 100%;
+    height: 100%;
+}
+ */
+/* Banner Content */
+.cm-banner-content {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cm-banner-text {
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 10px;
+}
+
+.cm-banner-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+}
+
+/* =============================================================================
+   Button Styles
+   ============================================================================= */
+.cm-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.cm-btn:hover {
+    transform: translateY(-1px);
+}
+
+.cm-btn:active {
+    transform: translateY(0);
+}
+
+.cm-btn-primary {
+    background: #000000;
+    color: #fff;
+    border: 2px solid #000000;
+}
+
+.cm-btn-primary:hover {
+    background: #005a87;
+    border-color: #005a87;
+    color: #fff;
+}
+
+.cm-btn-secondary {
+    background: #f6f7f7;
+    color: #333;
+    border: 2px solid #c3c4c7;
+}
+
+.cm-btn-secondary:hover {
+    background: #e5e5e5;
+    border-color: #a7aaad;
+    color: #333;
+}
+
+.cm-btn-link {
+    background: transparent;
+    color: #000000;
+    border: none;
+    padding: 10px 0;
+    text-decoration: underline;
+}
+
+.cm-btn-link:hover {
+    color: #005a87;
+    text-decoration: none;
+}
+
+/* =============================================================================
+   Modal Styles
+   ============================================================================= */
+.cm-modal {
+    position: fixed;
+    z-index: 1000000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.cm-modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: cmModalSlide 0.3s ease-out;
+}
+
+@keyframes cmModalSlide {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.cm-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid #eee;
+    background: #f9f9f9;
+    border-radius: 8px 8px 0 0;
+}
+
+.cm-modal-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 20px;
+}
+
+.cm-modal-close {
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #666;
+    background: none;
+    border: none;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.cm-modal-close:hover {
+    background: #e5e5e5;
+    color: #333;
+}
+
+.cm-modal-body {
+    padding: 30px;
+}
+
+.cm-modal-footer {
+    padding: 20px 30px;
+    border-top: 1px solid #eee;
+    background: #f9f9f9;
+    border-radius: 0 0 8px 8px;
+    text-align: right;
+}
+
+.cm-modal-footer .cm-btn {
+    margin-left: 10px;
+}
+
+/* =============================================================================
+   Cookie Category Styles
+   ============================================================================= */
+.cm-category {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.cm-category:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.cm-category-header {
+    margin-bottom: 10px;
+}
+
+.cm-category-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    color: #333;
+}
+
+.cm-category-label input[type="checkbox"] {
+    margin-right: 12px;
+    width: 18px;
+    height: 18px;
+}
+
+.cm-category-label input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+}
+
+.cm-category-name {
+    font-size: 16px;
+}
+
+.cm-category-description {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-left: 30px;
+}
+
+/* =============================================================================
+   Consent Button Widget
+   ============================================================================= */
+.cm-consent-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999998;
+}
+
+.cm-consent-trigger {
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.cm-consent-trigger:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+
+
+/* =============================================================================
+   Responsive Design
+   ============================================================================= */
+@media (max-width: 768px) {
+    .cm-banner-content {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .cm-banner-text {
+        margin-bottom: 15px;
+        min-width: auto;
+    }
+
+    .cm-banner-buttons {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .cm-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .cm-banner-box {
+        margin: 10px;
+        max-width: none;
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+    }
+
+    .cm-modal-content {
+        margin: 10px;
+        width: calc(100% - 20px);
+        max-height: calc(100vh - 20px);
+    }
+
+    .cm-modal-header,
+    .cm-modal-body,
+    .cm-modal-footer {
+        padding: 20px;
+    }
+
+    .cm-category-description {
+        margin-left: 0;
+        margin-top: 8px;
+    }
+
+    .cm-modal-footer {
+        text-align: center;
+    }
+
+    .cm-modal-footer .cm-btn {
+        margin: 5px;
+        width: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 480px) {
+    .cm-banner-content {
+        padding: 15px;
+    }
+
+    .cm-btn {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    .cm-modal-footer .cm-btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .cm-consent-trigger {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+/* =============================================================================
+   Dark Mode Support
+   ============================================================================= */
+@media (prefers-color-scheme: dark) {
+    .cm-banner {
+        background: #1e1e1e;
+        color: #e0e0e0;
+        border-color: #333;
+    }
+
+    .cm-btn-secondary {
+        background: #333;
+        color: #e0e0e0;
+        border-color: #555;
+    }
+
+    .cm-btn-secondary:hover {
+        background: #444;
+        border-color: #666;
+    }
+
+    .cm-modal-content {
+        background: #1e1e1e;
+        color: #e0e0e0;
+    }
+
+    .cm-modal-header,
+    .cm-modal-footer {
+        background: #2a2a2a;
+        border-color: #333;
+    }
+
+    .cm-category {
+        border-color: #333;
+    }
+
+    .cm-category-description {
+        color: #ccc;
+    }
+}
+
+/* =============================================================================
+   High Contrast Mode
+   ============================================================================= */
+@media (prefers-contrast: high) {
+    .cm-banner {
+        border: 2px solid #000;
+    }
+
+    .cm-btn {
+        border: 2px solid;
+    }
+
+    .cm-btn-primary {
+        background: #000;
+        color: #fff;
+        border-color: #000;
+    }
+
+    .cm-btn-secondary {
+        background: #fff;
+        color: #000;
+        border-color: #000;
+    }
+}
+
+/* =============================================================================
+   Reduced Motion Support
+   ============================================================================= */
+@media (prefers-reduced-motion: reduce) {
+
+    .cm-banner,
+    .cm-modal-content,
+    .cm-btn,
+    .cm-consent-trigger {
+        transition: none;
+        animation: none;
+    }
+
+    .cm-banner {
+        transform: none;
+        opacity: 1;
+    }
+
+    .cm-banner.cm-banner-show {
+        transform: none;
+    }
+}
+
+/* =============================================================================
+   Print Styles
+   ============================================================================= */
+@media print {
+
+    .cm-banner,
+    .cm-modal,
+    .cm-consent-widget {
+        display: none !important;
+    }
+}
+
+/* =============================================================================
+   Utility Classes
+   ============================================================================= */
+.cm-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.cm-no-scroll {
+    overflow: hidden;
+}
+
+/* Custom scrollbar for modal */
+.cm-modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.cm-modal-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.cm-modal-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.cm-modal-content::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* =============================================================================
+   Banner Preview Container
+   ============================================================================= */
+.cm-banner-preview-container {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.cm-banner-preview-container h4 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cm-preview-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.cm-preview-controls label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+}
+
+/* =============================================================================
+   Frontend Banner Styles in Preview (Exact Copy)
+   ============================================================================= */
+.cm-banner-preview-container .cm-banner {
+    position: relative !important;
+    z-index: 1 !important;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+    opacity: 1;
+    transform: none;
+    transition: all 0.3s ease-in-out;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+.cm-banner-preview-container .cm-banner.updating {
+    transform: scale(0.98);
+    opacity: 0.8;
+    transition: all 0.15s ease-out;
+}
+
+/* Banner Position Styles in Preview */
+.cm-banner-preview-container .cm-banner-bottom {
+    border-radius: 0;
+}
+
+.cm-banner-preview-container .cm-banner-top {
+    border-radius: 0;
+    border-bottom: 1px solid #ddd;
+    border-top: none;
+}
+
+.cm-banner-preview-container .cm-banner-center {
+    width: 90%;
+    max-width: 600px;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+/* Banner Style Variations in Preview */
+.cm-banner-preview-container .cm-banner-bar {
+    border-radius: 0;
+}
+
+.cm-banner-preview-container .cm-banner-box {
+    max-width: 400px;
+    border-radius: 8px;
+    width: auto;
+    margin: 0 auto;
+}
+
+.cm-banner-preview-container .cm-banner-modal {
+    border-radius: 8px;
+    position: relative;
+    background: #fff;
+}
+
+
+
+/* Banner Content in Preview */
+.cm-banner-preview-container .cm-banner-content {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    z-index: 9999999;
+    position: relative;
+    background: white;
+}
+
+.cm-banner-preview-container .cm-banner-text {
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 10px;
+}
+
+.cm-banner-preview-container .cm-banner-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+}
+
+/* Button Styles in Preview - Exact Copy from Frontend */
+.cm-banner-preview-container .cm-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.cm-banner-preview-container .cm-btn:hover {
+    transform: translateY(-1px);
+}
+
+.cm-banner-preview-container .cm-btn:active {
+    transform: translateY(0);
+}
+
+.cm-banner-preview-container .cm-btn-primary {
+    background: #000000;
+    color: #fff;
+    border: 2px solid #000000;
+}
+
+.cm-banner-preview-container .cm-btn-primary:hover {
+    background: #005a87;
+    border-color: #005a87;
+    color: #fff;
+}
+
+.cm-banner-preview-container .cm-btn-secondary {
+    background: #f6f7f7;
+    color: #333;
+    border: 2px solid #c3c4c7;
+}
+
+.cm-banner-preview-container .cm-btn-secondary:hover {
+    background: #e5e5e5;
+    border-color: #a7aaad;
+    color: #333;
+}
+
+.cm-banner-preview-container .cm-btn-link {
+    background: transparent;
+    color: #000000;
+    border: none;
+    padding: 10px 0;
+    text-decoration: underline;
+}
+
+.cm-banner-preview-container .cm-btn-link:hover {
+    color: #005a87;
+    text-decoration: none;
+}
+
+/* Close Button for Modal */
+.cm-banner-preview-container .cm-banner-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #666;
+    background: none;
+    border: none;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.cm-banner-preview-container .cm-banner-close:hover {
+    background: #e5e5e5;
+    color: #333;
+}
+
+/* =============================================================================
+   Mobile Preview Mode
+   ============================================================================= */
+.cm-banner-preview-container.mobile-preview {
+    max-width: 375px;
+    margin: 20px auto;
+    background: #000;
+    border-radius: 25px;
+    padding: 30px 10px;
+    position: relative;
+}
+
+.cm-banner-preview-container.mobile-preview::before {
+    content: '📱 Mobile Preview';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.cm-banner-preview-container.mobile-preview .cm-banner-content {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+}
+
+.cm-banner-preview-container.mobile-preview .cm-banner-text {
+    margin-bottom: 15px;
+    min-width: auto;
+}
+
+.cm-banner-preview-container.mobile-preview .cm-banner-buttons {
+    justify-content: center;
+    flex-direction: column;
+}
+
+.cm-banner-preview-container.mobile-preview .cm-btn {
+    width: 100%;
+    text-align: center;
+}
+
+/* =============================================================================
+   Preview Messages
+   ============================================================================= */
+.cm-preview-messages {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.preview-message {
+    background: #2271b1;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* =============================================================================
+    Form Styling
+   ============================================================================= */
+.cm-settings-section {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.cm-settings-section h2 {
+    margin: 0;
+    padding: 15px 20px;
+    background: #f6f7f7;
+    border-bottom: 1px solid #c3c4c7;
+    border-radius: 6px 6px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cm-settings-section .description {
+    padding: 0 20px 15px 20px;
+    margin: 0;
+    color: #666;
+    font-style: italic;
+}
+
+.cm-settings-section .form-table {
+    margin: 0;
+}
+
+.cm-settings-section .form-table th,
+.cm-settings-section .form-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.cm-settings-section .form-table tr:last-child th,
+.cm-settings-section .form-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Color Picker Styling */
+.cm-color-picker-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cm-color-field {
+    width: 50px;
+    height: 35px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.cm-color-text {
+    width: 80px;
+    padding: 5px 8px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+/* Character Counter */
+.cm-char-count {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.cm-char-count .current.warning {
+    color: #d63638;
+    font-weight: 600;
+}
+
+/* Textarea Styling */
+.cm-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Toggle Switch Styling */
+.cm-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.cm-toggle input[type="checkbox"] {
+    display: none;
+}
+
+.cm-toggle-slider {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background: #ccd0d4;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.cm-toggle-slider::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.cm-toggle input[type="checkbox"]:checked+.cm-toggle-slider {
+    background: #2271b1;
+}
+
+.cm-toggle input[type="checkbox"]:checked+.cm-toggle-slider::before {
+    transform: translateX(20px);
+}
+
+.cm-warning-toggle .cm-warning-icon {
+    font-size: 16px;
+    margin-left: 5px;
+}
+
+/* Checkbox Styling */
+.cm-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.cm-checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+}
+
+.cm-checkbox-label:last-child {
+    margin-bottom: 0;
+}
+
+/* Form Validation */
+.cm-field-error {
+    border-color: #d63638 !important;
+    box-shadow: 0 0 0 1px #d63638;
+}
+
+.cm-field-error:focus {
+    border-color: #d63638 !important;
+    box-shadow: 0 0 0 1px #d63638;
+}
+
+/* Loading States */
+.cm-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.cm-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 10;
+}
+
+
+.cm-primary-actions .button-primary {
+    font-size: 16px;
+    padding: 8px 20px;
+    height: auto;
+}
+
+.cm-secondary-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.cm-secondary-actions .button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Loading Overlay */
+.cm-loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cm-loading-spinner {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.cm-loading-spinner .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #2271b1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px auto;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* =============================================================================
+   Responsive Design for Admin
+   ============================================================================= */
+@media (max-width: 768px) {
+    .cm-banner-preview-container.mobile-preview {
+        max-width: 100%;
+        margin: 10px 0;
+    }
+
+    .cm-settings-footer {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .cm-secondary-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .cm-color-picker-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* =============================================================================
+   Dark Mode for Admin (if needed)
+   ============================================================================= */
+@media (prefers-color-scheme: dark) {
+    .cm-banner-preview-container .cm-banner {
+        background: #1e1e1e;
+        color: #e0e0e0;
+        border-color: #333;
+    }
+
+    .cm-banner-preview-container .cm-btn-secondary {
+        background: #333;
+        color: #e0e0e0;
+        border-color: #555;
+    }
+
+    .cm-banner-preview-container .cm-btn-secondary:hover {
+        background: #444;
+        border-color: #666;
+    }
+}
+
+/* =============================================================================
+   Modal Styles for Cookie Preferences (Add to frontend.css)
+   ============================================================================= */
+
+.cm-modal {
+    position: fixed;
+    z-index: 1000000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    display: none;
+    transition: opacity 0.3s ease;
+}
+
+.cm-modal.show {
+    display: flex !important;
+    opacity: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.cm-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+.cm-modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: cmModalSlide 0.3s ease-out;
+    position: relative;
+    z-index: 1000001;
+}
+
+@keyframes cmModalSlide {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.cm-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid #eee;
+    background: #f9f9f9;
+    border-radius: 8px 8px 0 0;
+}
+
+.cm-modal-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.cm-modal-close {
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #666;
+    background: none;
+    border: none;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.cm-modal-close:hover {
+    background: #e5e5e5;
+    color: #333;
+}
+
+.cm-modal-body {
+    padding: 30px;
+}
+
+.cm-modal-footer {
+    padding: 20px 30px;
+    border-top: 1px solid #eee;
+    background: #f9f9f9;
+    border-radius: 0 0 8px 8px;
+    text-align: right;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+/* =============================================================================
+   Cookie Category Styles for Modal
+   ============================================================================= */
+.cm-category {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.cm-category:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.cm-category-header {
+    margin-bottom: 10px;
+}
+
+.cm-category-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    color: #333;
+    gap: 12px;
+}
+
+.cm-category-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.cm-category-label input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+}
+
+.cm-category-name {
+    font-size: 16px;
+    flex: 1;
+}
+
+.cm-category-status {
+    font-size: 12px;
+    color: #666;
+    background: #f0f0f1;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: normal;
+}
+
+.cm-category-description {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-left: 30px;
+    margin-top: 8px;
+}
+
+.cm-category-cookies {
+    color: #888;
+    font-size: 13px;
+    margin-left: 30px;
+    margin-top: 5px;
+}
+
+.cm-no-categories {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Custom checkbox styling */
+.cm-checkmark {
+    position: relative;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border: 2px solid #ddd;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.cm-category-label input[type="checkbox"]:checked+.cm-checkmark {
+    background: #000000;
+    border-color: #000000;
+}
+
+.cm-category-label input[type="checkbox"]:checked+.cm-checkmark::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.cm-category-label input[type="checkbox"]:disabled+.cm-checkmark {
+    background: #f0f0f1;
+    border-color: #ccc;
+}
+
+/* =============================================================================
+   Body Scroll Lock
+   ============================================================================= */
+.cm-modal-open {
+    overflow: hidden;
+}
+
+/* =============================================================================
+   Mobile Responsive
+   ============================================================================= */
+@media (max-width: 768px) {
+    .cm-modal-content {
+        margin: 10px;
+        width: calc(100% - 20px);
+        max-height: calc(100vh - 20px);
+    }
+
+    .cm-modal-header,
+    .cm-modal-body,
+    .cm-modal-footer {
+        padding: 20px;
+    }
+
+    .cm-category-description,
+    .cm-category-cookies {
+        margin-left: 0;
+        margin-top: 8px;
+    }
+
+    .cm-modal-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cm-modal-footer .cm-btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
